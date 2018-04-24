@@ -1,7 +1,7 @@
 ### Issues with ROS Param Server
-With the code from [victoria_platform](https://github.com/victoriarobotics/victoria_platform), the teensy would get blocked on trying to retrieve a ros param from the ros parameter server. In victoria's code, a helper class called RosParamHelper was used to simplify obtaining default values when the parameter did not exist in the parameter server. One possibility is that some library could be interfering with obtaining the ros parameter. This theory was not tested, and there's currently no evidence to support it.
+With the code from [victoria_platform](https://github.com/victoriarobotics/victoria_platform), the teensy would get blocked on trying to retrieve a ros param from the ros parameter server. In victoria's code, a helper class called `RosParamHelper` was used to simplify obtaining default values when the parameter did not exist in the parameter server. One possibility is that some library could be interfering with obtaining the ros parameter. This theory was not tested, and there's currently no evidence to support it.
 
-The entire code was then deleted, and the ino file was modified to contain only a single subscriber and a single publisher. This code ran without problems. Then, an attempt was made to obtain a single param from the ros param server, in the following way.
+The entire code was then deleted, and the `*.ino` file was modified to contain only a single subscriber and a single publisher. This code ran without problems. Then, an attempt was made to obtain a single param from the ros param server, in the following way.
 ```
 void loop()
 {
@@ -12,7 +12,7 @@ void loop()
 }
 ```
 
-The param_msg was then published onto another debug topic. Inspecting that, it looked like the getParam() did not succeed - the published debug topic displayed 9999.
+The param_msg was then published onto another debug topic. Inspecting that, it looked like the `getParam()` did not succeed - the published debug topic displayed 9999.
 
 The code was then modified to 
 ```
