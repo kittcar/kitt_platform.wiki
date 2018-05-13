@@ -55,3 +55,28 @@ void setup()
 ```
 
 With the above code, the teensy correctly obtained the param from the ros param server, ran for more than an hour, after which the node was stopped manually.
+#### Obtaining floating point parameters
+When trying to retrieve float params from the param server, it is to be ensured that the param set in the server is actually a float. `getParam()` will return `false` if the param was set as an integer.
+
+For example, let's say we want a parameter `/max_speed`.
+Using the command line, we do
+```
+rosparam set /max_speed 100
+```
+Then, let's say we have a block of code in our ros node as follows,
+```
+float max_speed;
+...
+void setup()
+{
+    bool gotParam = ros_nh.getParam("/max_speed", &max_speed);
+}
+...
+```
+
+In the above case, `gotParam` will always be `false`.
+
+In order for the `getParam()` call to succeed, the parameter should be explicitly set as a float, as follows.
+```
+rosparam set /max_speed 100.0
+```
