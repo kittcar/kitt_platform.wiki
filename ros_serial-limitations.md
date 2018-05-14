@@ -76,7 +76,7 @@ void setup()
 
 In the above case, `getParam` will always be `false`.
 
-In order for the `getParam()` call to succeed, the parameter should be explicitly set as a float, as follows.
+In order for the `getParam()` call to succeed, the parameter should be explicitly set as a `float`, as follows.
 ```
 rosparam set /max_speed 100.0
 ```
